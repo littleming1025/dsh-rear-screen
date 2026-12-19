@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dialog window background: elevated dark card with generous rounding so dialogs
+     match the main panel's card aesthetic instead of the default gray slab. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/card" />
+    <corners android:radius="20dp" />
+</shape>

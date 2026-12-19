@@ -10,4 +10,13 @@
         <item name="colorPrimary">@color/accent</item>
         <item name="colorAccent">@color/accent</item>
     </style>
+
+    <!-- Dark, rounded dialog matching the main panel; the brand-blue accent colors the
+         dialog buttons. Applied via AlertDialog.Builder(this, R.style.ThemeOverlay_DshRear_Dialog). -->
+    <style name="ThemeOverlay.DshRear.Dialog" parent="ThemeOverlay.AppCompat.Dialog">
+        <item name="android:windowBackground">@drawable/bg_dialog</item>
+        <item name="colorAccent">@color/ds_blue</item>
+        <item name="android:textColorPrimary">@color/text</item>
+        <item name="android:textColorSecondary">@color/dim</item>
+    </style>
 </resources>

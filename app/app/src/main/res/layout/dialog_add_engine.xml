@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="20dp">
+
+    <EditText
+        android:id="@+id/etAddUrl"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="引擎地址，如 http://127.0.0.1:14777"
+        android:inputType="textUri"
+        android:textColor="@color/text"
+        android:textColorHint="@color/dim"
+        android:textSize="14sp" />
+
+    <EditText
+        android:id="@+id/etAddSecret"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:hint="secret（自签 cookie，推荐）"
+        android:inputType="text"
+        android:textColor="@color/text"
+        android:textColorHint="@color/dim"
+        android:textSize="14sp" />
+
+    <EditText
+        android:id="@+id/etAddToken"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:hint="启动 token（可选）"
+        android:inputType="text"
+        android:textColor="@color/text"
+        android:textColorHint="@color/dim"
+        android:textSize="14sp" />
+</LinearLayout>

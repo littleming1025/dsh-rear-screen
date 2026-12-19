@@ -23,21 +23,19 @@ object EngineSwitcher {
     fun currentLabel(prefs: Prefs): String = if (isPc(prefs)) "电脑引擎" else "手机引擎"
 
     /**
-     * Flip to the other saved engine: sign its cookie, verify it works, persist the
+     * Switch to a specific saved engine: sign its cookie, verify it works, persist the
      * credentials, and restart the monitor so the session list / follow stream switch
      * over. [onDone] receives (success, message).
      */
-    fun toggle(scope: CoroutineScope, context: Context, onDone: (Boolean, String) -> Unit) {
+    fun switchTo(scope: CoroutineScope, context: Context, target: String, onDone: (Boolean, String) -> Unit) {
         val prefs = Prefs(context)
-        val engines = prefs.savedEngines()
-        val target = engines.keys.firstOrNull { it != prefs.baseUrl && !engines[it].isNullOrBlank() }
-        if (target == null) {
-            onDone(false, "另一个引擎还没保存凭证——请先各成功连接一次")
+        val secret = prefs.savedEngines()[target]
+        if (secret.isNullOrBlank()) {
+            onDone(false, "该引擎没有已保存的凭证")
             return
         }
         scope.launch {
             try {
-                val secret = engines.getValue(target)
                 val authority = EngineAuth.authorityOf(target)
                 val value = EngineAuth.signCookie(secret, authority)
                 prefs.baseUrl = target
@@ -58,5 +56,22 @@ object EngineSwitcher {
                 onDone(false, "切换失败: ${e.message}")
             }
         }
+    }
+
+    /** Flip to the other saved engine (phone <-> PC) with one tap. */
+    fun toggle(scope: CoroutineScope, context: Context, onDone: (Boolean, String) -> Unit) {
+        val prefs = Prefs(context)
+        val engines = prefs.savedEngines()
+        val target = engines.keys.firstOrNull { it != prefs.baseUrl && !engines[it].isNullOrBlank() }
+        if (target == null) {
+            onDone(false, "另一个引擎还没保存凭证——请先各成功连接一次")
+            return
+        }
+        switchTo(scope, context, target, onDone)
+    }
+
+    /** Forget a saved engine so it no longer shows up in the switcher / engine list. */
+    fun removeEngine(context: Context, url: String) {
+        Prefs(context).removeEngine(url)
     }
 }

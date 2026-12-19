@@ -61,6 +61,13 @@ class Prefs(context: Context) {
         sp.edit().putString("saved_engines", org.json.JSONObject(map).toString()).apply()
     }
 
+    /** Drop a saved engine (used by the engine-management list). */
+    fun removeEngine(url: String) {
+        val map = LinkedHashMap(savedEngines())
+        map.remove(url)
+        sp.edit().putString("saved_engines", org.json.JSONObject(map).toString()).apply()
+    }
+
     /** Left inset in dp for the rear-screen camera cutout strip. The Xiaomi 17
      *  Pro Max rear panel reports a 296px-wide left cutout (=106dp @450dpi);
      *  the activity refines this at runtime from the real display cutout. */

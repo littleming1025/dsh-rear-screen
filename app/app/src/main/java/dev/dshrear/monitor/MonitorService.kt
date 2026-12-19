@@ -234,9 +234,13 @@ class MonitorService : Service() {
             val nm = getSystemService(NotificationManager::class.java)
             if (nm.getNotificationChannel(CHANNEL_ID) == null) {
                 nm.createNotificationChannel(
-                    NotificationChannel(CHANNEL_ID, "DSH 背屏监控", NotificationManager.IMPORTANCE_LOW),
+                    NotificationChannel(CHANNEL_ID, "DSH 背屏监控", NotificationManager.IMPORTANCE_MIN),
                 )
             }
+            // Drop the stale channel id an earlier build used, so the user's notification
+            // settings show a single entry. (MIUI caches channel importance, so recreating
+            // an existing channel won't lower it — deleting the unused id is the clean reset.)
+            nm.deleteNotificationChannel("dsh-rear-monitor-min")
         }
     }
 

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Press feedback for the approve/reject/submit buttons: shrink slightly while held
+     (scale 0.95) and spring back on release, so a tap feels physical. The colour change
+     comes from the bg_allow / bg_reject selectors; this adds the scale "push". -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_pressed="true">
+        <set>
+            <objectAnimator
+                android:duration="90"
+                android:propertyName="scaleX"
+                android:valueTo="0.95" />
+            <objectAnimator
+                android:duration="90"
+                android:propertyName="scaleY"
+                android:valueTo="0.95" />
+        </set>
+    </item>
+    <item>
+        <set>
+            <objectAnimator
+                android:duration="150"
+                android:propertyName="scaleX"
+                android:valueTo="1.0" />
+            <objectAnimator
+                android:duration="150"
+                android:propertyName="scaleY"
+                android:valueTo="1.0" />
+        </set>
+    </item>
+</selector>

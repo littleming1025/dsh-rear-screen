@@ -1,0 +1,15 @@
+# --- Gradle / Android 构建产物 ---
+.gradle/
+build/
+local.properties
+*.iml
+.idea/
+.DS_Store
+captures/
+.externalNativeBuild/
+.cxx/
+
+# --- 个人备份 / 临时文件（不入库）---
+*.zip
+backup-dsh-rear-prefs.xml
+*.tmp

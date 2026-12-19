@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg">#0E1116</color>
+    <color name="card">#1A2129</color>
+    <color name="text">#ECEFF1</color>
+    <color name="dim">#8FA3B0</color>
+    <color name="accent">#4D6BFE</color>
+    <!-- DeepSeek brand blue: theme + "working" state -->
+    <color name="ds_blue">#4D6BFE</color>
+    <!-- completed state -->
+    <color name="ok_green">#00B578</color>
+    <color name="red">#C62828</color>
+    <color name="option">#263238</color>
+    <color name="white">#FFFFFF</color>
+</resources>
